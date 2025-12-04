@@ -1,4 +1,5 @@
-FROM alpine:edge
+ARG rel=edge
+FROM alpine:$rel
 ENV LANG=C.UTF-8 LC_ALL=C.UTF-8 
 # Install rsvg-convert in place of inkscape
 # (inkscape crashes with some of SVG files)
@@ -13,9 +14,8 @@ RUN apk update \
 # texlive of alpine package
 RUN apk update \
  && apk -U add --no-cache texlive texmf-dist-latexextra texmf-dist-fontsextra \
-      texmf-dist-science texmf-dist-pictures texmf-dist-pstricks texlive-dvi
-RUN apk update \
- && apk -U add --no-cache texlive-xetex texlive-luatex \
+      texmf-dist-pictures texmf-dist-pstricks texmf-dist-mathscience \
+      texlive-dvi texlive-binextra texlive-xetex texlive-luatex \
  && luaotfload-tool --update
  
 WORKDIR /opt
