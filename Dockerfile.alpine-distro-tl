@@ -12,10 +12,12 @@ RUN apk update \
       coreutils ttf-liberation ttf-dejavu
 
 # texlive of alpine package
+# libwmf for Nimbus fonts
 RUN apk update \
  && apk -U add --no-cache texlive texmf-dist-latexextra texmf-dist-fontsextra \
       texmf-dist-pictures texmf-dist-pstricks texmf-dist-mathscience \
       texlive-dvi texlive-binextra texlive-xetex texlive-luatex \
+      libwmf \
  && luaotfload-tool --update
  
 WORKDIR /opt
@@ -25,8 +27,7 @@ RUN curl https://gitlab.com/latexpand/latexpand/-/archive/v1.3/latexpand-v1.3.ta
  && cp latexpand-*/latexpand /usr/local/bin \
  && rm -rf latexpand-* \
  && mkdir /usr/share/fonts/local && cd /usr/share/fonts/local/ \
- && ln -s /opt/steel-city-comic.regular.ttf . \
- && fc-cache -sf
+ && ln -s /opt/steel-city-comic.regular.ttf .
 
 RUN cd /etc/fonts/conf.d/ \
  && echo $'<?xml version="1.0"?>\n\
