@@ -22,7 +22,8 @@ RUN apk -U add --no-cache \
       rsvg-convert \
       ttf-dejavu \
       ttf-freefont \
-      ttf-liberation
+      ttf-liberation \
+      libwmf
 #WORKDIR /opt
 # Alternative downloads:
 # https://fossies.org/linux/privat/old/fig2ps-1.5.tar.gz
@@ -167,13 +168,8 @@ RUN curl https://gitlab.com/latexpand/latexpand/-/archive/v1.3/latexpand-v1.3.ta
  && cp latexpand-*/latexpand /usr/local/bin \
  && cd /opt \
  && rm -rf latexpand-* \
- && curl https://github.com/ArtifexSoftware/urw-base35-fonts/archive/refs/tags/20200910.tar.gz -L -o - | tar xfz - \
- && rm -f urw-base35-fonts-20200910/fonts/*.afm \
-          urw-base35-fonts-20200910/fonts/*.otf \
-	  urw-base35-fonts-20200910/fonts/*.t1 \
  && mkdir -p /usr/share/fonts/local \
  && cd /usr/share/fonts/local \
- && ln -s /opt/urw-base35-fonts-20200910/fonts urw-base35 \
  && ln -s /opt/steel-city-comic.regular.ttf . \
  && cd /etc/fonts/conf.avail/ \
  && echo $'<?xml version="1.0"?>\n\
