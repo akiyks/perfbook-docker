@@ -10,7 +10,7 @@ RUN apk update && \
     apk -U add --no-cache make rsvg-convert graphviz ghostscript \
     perl curl gnuplot groff fig2dev poppler-utils \
     ca-certificates bash grep sed libpng patch git \
-    coreutils ttf-liberation ttf-dejavu
+    coreutils ttf-liberation ttf-dejavu libwmf
 WORKDIR /opt
 # fig2ps at sourcefoge.net not working as of 2022.01.29
 # https://sourceforge.net/projects/fig2ps/files/fig2ps-1.5.tar.bz2
@@ -29,8 +29,8 @@ RUN wget https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz && 
     tar xf install-tl-unx.tar.gz && \
     cd  install-tl-* && perl install-tl -profile /opt/texlive.profile && \
     cd /opt && rm -rf install-tl-* && \
-    find /usr/local/texlive/2024/texmf-var/ -name "*.log" -exec rm \{\} +
-ENV PATH=/usr/local/bin:/usr/local/texlive/2024/bin/x86_64-linuxmusl:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin
+    find /usr/local/texlive/2025/texmf-var/ -name "*.log" -exec rm \{\} +
+ENV PATH=/usr/local/bin:/usr/local/texlive/2025/bin/x86_64-linuxmusl:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin
 RUN tlmgr install \
     newtx newtxtt nimbus15 courier courier-scaled inconsolata newtxsf libertine \
     arydshln braket cleveref datatool draftwatermark ellipsis enumitem \
@@ -50,25 +50,21 @@ RUN tlmgr install \
     xetex realscripts unicode-math lualatex-math \
     gnu-freefont \
     stix2-otf xits libertinus-fonts tex-gyre-math && \
-    find /usr/local/texlive/2024/texmf-var/ -name "*.log" -exec rm \{\} +
+    find /usr/local/texlive/2025/texmf-var/ -name "*.log" -exec rm \{\} +
 WORKDIR /opt
 COPY steel-city-comic.regular.ttf steel-city-comic.regular.ttf
 RUN curl https://gitlab.com/latexpand/latexpand/-/archive/v1.3/latexpand-v1.3.tar.gz -o - | tar xfz - && \
     sed -i -e 's/@LATEXPAND_VERSION@/v1.3/' latexpand-*/latexpand && \
     cp latexpand-*/latexpand /usr/local/bin && \
     cd /opt && rm -rf latexpand-* && \
-    curl https://github.com/ArtifexSoftware/urw-base35-fonts/archive/refs/tags/20200910.tar.gz -L -o - | tar xfz - && \
-    rm -f urw-base35-fonts-20200910/fonts/*.afm \
-    urw-base35-fonts-20200910/fonts/*.otf urw-base35-fonts-20200910/fonts/*.t1 && \
     mkdir -p /usr/share/fonts/local && cd /usr/share/fonts/local && \
-    ln -s /opt/urw-base35-fonts-20200910/fonts urw-base35 && \
     ln -s /opt/steel-city-comic.regular.ttf . && \
     cd /etc/fonts/conf.avail/ && \
     echo $'<?xml version="1.0"?>\n\
 <!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n\
 <fontconfig>\n\
-  <dir>/usr/local/texlive/2024/texmf-dist/fonts/truetype</dir>\n\
-  <dir>/usr/local/texlive/2024/texmf-dist/fonts/opentype</dir>\n\
+  <dir>/usr/local/texlive/2025/texmf-dist/fonts/truetype</dir>\n\
+  <dir>/usr/local/texlive/2025/texmf-dist/fonts/opentype</dir>\n\
 </fontconfig>' > 09-texlive-fonts.conf && \
     ln -sf /etc/fonts/conf.avail/09-texlive-fonts.conf /etc/fonts/conf.d/ && \
     fc-cache -sf
