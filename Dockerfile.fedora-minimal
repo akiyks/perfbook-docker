@@ -21,18 +21,16 @@ RUN dnf -y update \
       texlive-collection-latexrecommended \
       texlive-dvips \
       texlive-epstopdf \
-      texlive-fontools \
       texlive-newtx \
       texlive-newtxtt \
       texlive-nimbus15 \
+      texlive-courier \
       texlive-courier-scaled \
       texlive-inconsolata \
       texlive-newtxsf \
-      texlive-mdsymbol \
       texlive-tex-gyre \
       texlive-txfonts \
       texlive-gnu-freefont \
-      texlive-arydshln \
       texlive-braket \
       texlive-cleveref \
       texlive-datatool \
@@ -46,7 +44,6 @@ RUN dnf -y update \
       texlive-footnotebackref \
       texlive-forloop \
       texlive-fvextra \
-      texlive-glossaries \
       texlive-glossaries-extra \
       texlive-idxlayout \
       texlive-mfirstuc \
@@ -59,6 +56,7 @@ RUN dnf -y update \
       texlive-noindentafter \
       texlive-parskip \
       texlive-parnotes \
+      texlive-pst-tools \
       texlive-readarray \
       texlive-silence \
       texlive-siunitx \
@@ -66,6 +64,7 @@ RUN dnf -y update \
       texlive-tcolorbox \
       texlive-threeparttable \
       texlive-tocbibind \
+      texlive-times \
       texlive-titlesec \
       texlive-upquote \
       texlive-varwidth \
@@ -88,7 +87,22 @@ RUN dnf -y update \
       texlive-libertinus-otf \
       texlive-gensymb \
       texlive-tikzfill \
- && dnf install -y --setopt=tsflags=nodocs latexmk \
+      texlive-sttools \
+      texlive-zref-clever \
+ && dnf clean all \
+ && mktexlsr
+RUN dnf -y update \
+ && dnf install -y --setopt=tsflags=nodocs --setopt=install_weak_deps=False --best \
+      pandoc-cli \
+      poppler-utils \
+      unzip \
+      zip \
+      texlive-capt-of \
+      texlive-comment \
+      texlive-lwarp \
+      texlive-printlen \
+      texlive-xindy \
+      texlive-verifycommand \
  && dnf clean all \
  && mktexlsr
 COPY steel-city-comic.regular.ttf /usr/local/share/fonts/
@@ -106,5 +120,16 @@ WORKDIR /opt
 RUN curl https://gitlab.com/latexpand/latexpand/-/archive/v1.3/latexpand-v1.3.tar.gz -o - | tar --no-same-owner --no-same-permissions -xzf - && \
     sed -i -e 's/@LATEXPAND_VERSION@/v1.3/' latexpand-*/latexpand && \
     cp latexpand-*/latexpand /usr/local/bin
+# manual tweaks and upgrades for Fedora 44
+COPY manual-downgrade-fedora-44.sh /opt/
+COPY array-sty.patch /opt/
+RUN if grep -q "Fedora Linux 4[45]" /etc/os-release ; then \
+      dnf -y update \
+ &&   dnf install -y --setopt=tsflags=nodocs --setopt=install_weak_deps=False --best \
+	patch \
+ &&   dnf clean all \
+ &&   sh /opt/manual-downgrade-fedora-44.sh \
+ ;  fi
+
 WORKDIR /work
 CMD /bin/bash

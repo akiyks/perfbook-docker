@@ -1,0 +1,34 @@
+--- ./array-2024-06-01.sty	2026-06-01 17:44:16.455227933 +0900
++++ ./array.sty	2026-06-01 16:45:52.374086927 +0900
+@@ -1,9 +1,4 @@
+ %%
+-%% This is an old release of `array.sty' used during rollback operations.
+-%% Do not use this file directly.
+-%% ==============================
+-%%
+-%%
+ %% This is file `array.sty',
+ %% generated with the docstrip utility.
+ %%
+@@ -42,6 +37,13 @@
+ %% 
+ %% Package `array' to use with LaTeX 2e
+ %% Copyright (C) 1989-1998 Frank Mittelbach, all rights reserved.
++\NeedsTeXFormat{LaTeX2e}[1995/06/01]
++
++\DeclareRelease{}{1994-06-01}{array-2016-10-06.sty}
++\DeclareRelease{}{2016-10-06}{array-2016-10-06.sty}
++\DeclareRelease{v2.4}{2020-02-10}{array-2020-02-10.sty}
++\DeclareRelease{v2.5}{2023-11-01}{array-2023-11-01.sty}
++\DeclareCurrentRelease{}{2024-06-01}
+ 
+ \NeedsTeXFormat{LaTeX2e}[2024/06/01]
+ \ProvidesPackage{array}
+@@ -487,6 +489,7 @@
+   \noalign{\vskip-\arrayrulewidth}
+ }
+ \ExplSyntaxOff
++\ExplSyntaxOff
+ \endinput
+ %%
+ %% End of file `array.sty'.
