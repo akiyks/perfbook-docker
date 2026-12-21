@@ -4,20 +4,16 @@ RUN zypper refresh \
  && zypper install -y --no-recommends \
       util-linux \
       perl \
-      shadow \
       graphviz \
-      inkscape \
+      rsvg-convert \
       make \
-      gcc \
       git \
       gnuplot \
-      groff \
       time \
       fontconfig \
       curl \
       wget \
       unzip \
-      which \
       ghostscript \
       transfig \
       tar \
@@ -27,19 +23,18 @@ RUN zypper refresh \
       poppler-tools \
       liberation-fonts \
       dejavu-fonts \
+      urw-base35-fonts \
       texlive-a2ping \
       texlive-epstopdf \
       texlive-fontools \
-      texlive-collection-latexrecommended \
-      texlive-arydshln \
-      texlive-braket \
-      texlive-cleveref \
       texlive-csquotes \
       texlive-datatool \
       texlive-draftwatermark \
       texlive-ellipsis \
       texlive-enumitem \
       texlive-epigraph \
+      texlive-fancyhdr \
+      texlive-float \
       texlive-fmtcount \
       texlive-fontaxes \
       texlive-footmisc \
@@ -48,8 +43,11 @@ RUN zypper refresh \
       texlive-gensymb \
       texlive-glossaries \
       texlive-glossaries-extra \
+      texlive-hypcap \
       texlive-idxlayout \
+      texlive-lineno \
       texlive-mfirstuc \
+      texlive-microtype \
       texlive-multirow \
       texlive-ncctools \
       texlive-nextpage \
@@ -57,15 +55,22 @@ RUN zypper refresh \
       texlive-listofitems \
       texlive-noindentafter \
       texlive-parnotes \
+      texlive-parskip \
+      texlive-psnfss \
       texlive-readarray \
+      texlive-setspace \
       texlive-silence \
       texlive-siunitx \
       texlive-splitindex \
+      texlive-subfig \
       texlive-tcolorbox \
+      texlive-tex-gyre \
       texlive-threeparttable \
+      texlive-times \
       texlive-tocbibind \
       texlive-tikzfill \
       texlive-titlesec \
+      texlive-txfonts \
       texlive-upquote \
       texlive-varwidth \
       texlive-verbatimbox \
@@ -78,11 +83,11 @@ RUN zypper refresh \
       texlive-changepage \
       texlive-environ \
       texlive-placeins \
-      texlive-collection-fontsrecommended \
       texlive-collection-fontutils \
       texlive-newtx \
       texlive-newtxtt \
       texlive-nimbus15 \
+      texlive-courier \
       texlive-courier-scaled \
       texlive-inconsolata \
       texlive-newtxsf \
@@ -97,6 +102,8 @@ RUN zypper refresh \
       texlive-stix2-otf \
       texlive-xits \
       texlive-libertinus-fonts \
+      texlive-sttools \
+      texlive-zref-clever \
  && zypper clean --all
 COPY steel-city-comic.regular.ttf /usr/local/share/fonts/
 RUN fc-cache /usr/local/share/fonts/
