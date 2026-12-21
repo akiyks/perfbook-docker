@@ -123,7 +123,7 @@ RUN curl https://gitlab.com/latexpand/latexpand/-/archive/v1.3/latexpand-v1.3.ta
 # manual tweaks and upgrades for Fedora 44
 COPY manual-downgrade-fedora-44.sh /opt/
 COPY array-sty.patch /opt/
-RUN if grep -q "Fedora Linux 4[45]" /etc/os-release ; then \
+RUN if grep -q "Fedora Linux 4[4-9]" /etc/os-release ; then \
       dnf -y update \
  &&   dnf install -y --setopt=tsflags=nodocs --setopt=install_weak_deps=False --best \
 	patch \

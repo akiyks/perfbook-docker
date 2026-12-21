@@ -35,7 +35,7 @@
 
 # Fedora 44 or later ?
 
-if grep -q -E -e "Fedora Linux 4[45]" /etc/os-release ; then
+if grep -q -E -e "Fedora Linux 4[4-6]" /etc/os-release ; then
 
 : ${TEXMF_LOCAL_DIR=`kpsexpand '$TEXMFHOME'`}
 
